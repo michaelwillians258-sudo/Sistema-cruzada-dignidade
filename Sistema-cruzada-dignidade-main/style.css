@@ -1,0 +1,1047 @@
+:root {
+    --main-color: #b48b22;
+    --black-color: #000;
+    --bg: oklab(25.094% 0.01934 0.03694);
+    --border: 0.1rem solid rgb(223, 206, 198);
+    font-size: 10px;
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    outline: 0;
+    border: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    transition: linear 0.2s;
+    font-family: "Cormorant Garamond", serif;
+}
+
+body {
+    background-color: var(--bg);
+    overflow-x: hidden;
+}
+
+img,
+iframe {
+    max-width: 100%;
+}
+
+section {
+    padding: 3rem 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+section[id] {
+    scroll-margin-top: 10rem;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    background: #8f611c;
+    border-bottom: var(--border);
+}
+
+.header section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 4.4rem;
+    height: 4.4rem;
+    margin-left: auto;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-btn span {
+    display: block;
+    width: 2.4rem;
+    height: 0.22rem;
+    margin: 0 auto;
+    background: #F4E2B8;
+}
+
+.navbar a {
+    margin: 0.1rem;
+    font-size: 1.8rem;
+    color: #F4E2B8;
+    padding: 0.6rem;
+}
+
+.navbar a:hover {
+    color: var(--main-color);
+    border-bottom: 0.1rem solid var(--main-color);
+    padding-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+.icons img {
+    margin: 1rem;
+    cursor: pointer;
+}
+
+.icons img:hover {
+    width: 40px;
+    height: 40px;
+}
+
+.btn {
+    background: var(--main-color);
+    color: #fffaee;
+    padding: 1rem 3rem;
+    font-size: 1.7rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    display: inline-block;
+}
+
+.btn:hover {
+    letter-spacing: 0.2rem;
+}
+
+.btn-contorno {
+    background: transparent;
+    border: 0.1rem solid var(--main-color);
+    color: #F4E2B8;
+    margin-left: 1rem;
+}
+
+.btn-contorno:hover {
+    background: var(--main-color);
+    color: #fffaee;
+}
+
+.home-conteiner {
+    background: linear-gradient(rgba(20, 12, 5, 0.68), rgba(20, 12, 5, 0.68)),
+        url("imagens/Árvore Noturna com Lanternas Douradas (1).jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.home-conteiner section {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.content {
+    max-width: 62rem;
+}
+
+.content h3 {
+    color: #fffaee;
+    font-size: 2.5rem;
+}
+
+.content p {
+    color: #fffaee;
+    font-size: 2.1rem;
+    font-weight: 100;
+    line-height: 1.9;
+    padding: 1rem 0;
+}
+
+.home-conteiner .content h3 {
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.05rem;
+    color: #F4E2B8;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.home-conteiner .content p {
+    font-weight: 500;
+    line-height: 1.7;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.title {
+    font-size: 4rem;
+    color: #F4E2B8;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
+.title span {
+    color: #fffaee;
+    text-transform: uppercase;
+}
+
+/* ========== SOBRE ========== */
+.about .row {
+    display: flex;
+    align-items: center;
+    background-color: oklab(25.029% 0.02339 0.03539);
+}
+
+.about .container-image {
+    flex: 0 0 38%;
+}
+
+.about .container-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 46rem;
+    object-fit: cover;
+}
+
+.about .row .content {
+    padding: 2rem;
+}
+
+.about .row .content h3 {
+    font-size: 3rem;
+    color: aliceblue;
+}
+
+.about .row .content p {
+    font-size: 1.8rem;
+    color: #fffaee;
+    padding: 1rem;
+}
+
+.body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 24px 0;
+    background: #f4f4f7;
+}
+
+/* ========== PROJETOS ========== */
+.projects .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 4rem;
+}
+
+.projects .box-container .box {
+    text-align: center;
+    border: 0.1rem solid #f4f4f7;
+    padding: 1rem;
+    width: 100%;
+    max-width: 40rem;
+    /* evita cards enormes */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.box img {
+    height: 20rem;
+    width: 20rem;
+    object-fit: cover;
+}
+
+.projects .box-container .box h3 {
+    color: #F4E2B8;
+    font-size: 2.5rem;
+    padding: 1rem 0.5rem;
+}
+
+.projects .box-container .box .btn {
+    margin-top: auto;
+}
+
+.projects .box-container .box .projeto {
+    color: #fffaee;
+    font-size: 1.8rem;
+    padding: 1rem 0;
+}
+
+.projects .box-container .box:hover {
+    background-color: #b48b22;
+}
+
+.projects .box-container .box:hover>* {
+    color: #000;
+}
+
+.projects .box-container .box .projeto {
+    display: none;
+}
+
+/* ========== MODAL ========== */
+#modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 80rem;
+    max-height: 85vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 3rem;
+    background: oklab(25.029% 0.02339 0.03539);
+    border: 0.2rem solid var(--main-color);
+    color: #fffaee;
+    text-transform: none;
+}
+
+#modal::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+#modal h3 {
+    font-size: 3rem;
+    color: #F4E2B8;
+    margin-bottom: 1.5rem;
+}
+
+#modal-texto {
+    font-size: 2rem;
+    line-height: 1.7;
+    text-transform: none;
+}
+
+#fechar {
+    position: absolute;
+    top: 0.5rem;
+    right: 1.5rem;
+    background: none;
+    color: #f8f4b9;
+    font-size: 4rem;
+    cursor: pointer;
+}
+
+/* ========== PARCEIROS ========== */
+.parcerias .carousel {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.parcerias .track {
+    display: flex;
+    width: max-content;
+    animation: rolar 14s linear infinite;
+}
+
+.parcerias .carousel:hover .track {
+    animation-play-state: paused;
+}
+
+.parcerias .partner {
+    flex: 0 0 22rem;
+    margin-right: 3rem;
+    padding: 1.5rem;
+    text-align: center;
+    border: 0.1rem solid #f4f4f7;
+}
+
+.footer .copyright {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(180, 139, 34, 0.35);
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 0.05rem;
+    color: rgb(223, 206, 198);
+}
+
+.parcerias .partner img {
+    width: 100%;
+    height: 12rem;
+    object-fit: contain;
+    padding: 1rem;
+}
+
+.parcerias .partner h3 {
+    color: #F4E2B8;
+    font-size: 2rem;
+    padding-top: 2rem;
+}
+
+.parcerias .partner p {
+    font-size: 1.4rem;
+    padding: 0.8rem;
+    color: #fdfdfd;
+}
+
+.parcerias .partner:hover {
+    background-color: var(--main-color);
+}
+
+.parcerias .partner:hover h3 {
+    color: #000;
+}
+
+@keyframes rolar {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .parcerias .track {
+        animation: none;
+        overflow-x: auto;
+    }
+}
+
+/* ========== CONTATO ========== */
+.contact {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.contact .mapa {
+    width: 100%;
+    max-width: 60rem;
+    height: 45rem;
+    border: 0;
+}
+
+/* ========== DOAÇÕES ========== */
+.doacoes {
+    background: url("imagens/Árvore Noturna com Lanternas Douradas (1).jpg") center/cover no-repeat;
+    background-color: #1a120b;
+    padding: 8rem 2rem 6rem;
+    text-align: center;
+    position: relative;
+    scroll-margin-top: 10rem;
+}
+
+.doacoes::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 10, 5, 0.75);
+    z-index: 0;
+}
+
+.doacoes>* {
+    position: relative;
+    z-index: 1;
+}
+
+.doacoes-subtitle {
+    color: #F4E2B8;
+    font-size: 1.6rem;
+    letter-spacing: 0.3rem;
+    margin-bottom: 0.8rem;
+}
+
+.doacoes-title {
+    font-size: 5.5rem;
+    color: #fffaee;
+    font-weight: 400;
+    letter-spacing: 0.4rem;
+    margin-bottom: 1.5rem;
+}
+
+.doacoes-desc {
+    max-width: 70rem;
+    margin: 0 auto 4rem;
+    color: #e8d9b5;
+    font-size: 1.9rem;
+    line-height: 1.7;
+}
+
+/* Abas */
+.doacoes-tabs {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tabs-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: transparent;
+    border: 0.15rem solid #b48b22;
+    color: #F4E2B8;
+    padding: 1.2rem 3rem;
+    font-size: 1.8rem;
+    cursor: pointer;
+    border-radius: 0.4rem;
+    transition: all 0.25s ease;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background: #b48b22;
+    color: #1a120b;
+}
+
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card de doação */
+.doacao-card {
+    background: rgba(25, 18, 10, 0.85);
+    border: 0.15rem solid #b48b22;
+    border-radius: 1rem;
+    padding: 4rem 3rem;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.card-icon {
+    color: #b48b22;
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+}
+
+.doacao-card h3 {
+    color: #F4E2B8;
+    font-size: 2.8rem;
+    margin-bottom: 2.5rem;
+}
+
+/* QR Code */
+.qr-placeholder {
+    margin: 0 auto 2rem;
+    background: #fff;
+    padding: 1.6rem;
+    border-radius: 0.8rem;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.qr-placeholder img,
+.qr-placeholder canvas {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    image-rendering: pixelated;
+}
+
+.qr-note,
+.pix-recebedor,
+.pix-chave {
+    font-size: 1.5rem;
+    color: #d4c4a0;
+    margin-top: 0.8rem;
+    line-height: 1.5;
+}
+
+.pix-chave strong,
+.pix-recebedor strong {
+    color: #fffaee;
+    font-weight: 600;
+}
+
+.pix-codigo {
+    display: block;
+    width: 100%;
+    margin: 1.6rem 0 1.8rem;
+    padding: 1.2rem;
+    resize: none;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.4);
+    border: 0.1rem solid rgba(180, 139, 34, 0.7);
+    border-radius: 0.5rem;
+    color: #fffaee;
+    font-family: "Roboto", sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.45;
+    text-align: left;
+    word-break: break-all;
+}
+
+.acoes-pix {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.btn-doacao.btn-secundario {
+    background: transparent;
+    color: #F4E2B8;
+    border: 0.15rem solid #b48b22;
+}
+
+.btn-doacao.btn-secundario:hover {
+    background: #b48b22;
+    color: #1a120b;
+    letter-spacing: 0;
+}
+
+.pix-erro {
+    color: #ffb4a8;
+    font-size: 1.5rem;
+    line-height: 1.45;
+    margin-top: 1.2rem;
+}
+
+#pix-modal {
+    position: fixed;
+    inset: 0;
+    width: min(520px, calc(100% - 2rem));
+    height: fit-content;
+    max-height: 92vh;
+    margin: auto;
+    padding: 4.6rem 3rem 3.2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background:
+        linear-gradient(rgba(15, 10, 5, 0.9), rgba(15, 10, 5, 0.94)),
+        url("imagens/Árvore Noturna com Lanternas Douradas (1).jpg") center/cover no-repeat;
+    background-color: #1a120b;
+    border: 0.15rem solid #b48b22;
+    border-radius: 1rem;
+    color: #fffaee;
+}
+
+#pix-modal::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+#pix-modal h3 {
+    margin-bottom: 0.6rem;
+}
+
+#fechar-pix {
+    position: absolute;
+    top: 0.2rem;
+    right: 2.2rem;
+    background: none;
+    color: #f8f4b9;
+    font-size: 4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+html,
+body,
+#modal,
+#pix-modal,
+#pix-modal .pix-codigo {
+    scrollbar-width: thin;
+    scrollbar-color: #b48b22 #120c07;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#modal::-webkit-scrollbar,
+#pix-modal::-webkit-scrollbar,
+#pix-modal .pix-codigo::-webkit-scrollbar {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+#modal::-webkit-scrollbar-track,
+#pix-modal::-webkit-scrollbar-track,
+#pix-modal .pix-codigo::-webkit-scrollbar-track {
+    background: #120c07;
+    border-left: 0.1rem solid rgba(180, 139, 34, 0.55);
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+#modal::-webkit-scrollbar-thumb,
+#pix-modal::-webkit-scrollbar-thumb,
+#pix-modal .pix-codigo::-webkit-scrollbar-thumb {
+    background: #b48b22;
+    border: 0.25rem solid #120c07;
+    border-radius: 1rem;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+#modal::-webkit-scrollbar-thumb:hover,
+#pix-modal::-webkit-scrollbar-thumb:hover,
+#pix-modal .pix-codigo::-webkit-scrollbar-thumb:hover {
+    background: #d4a52a;
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner,
+#modal::-webkit-scrollbar-corner,
+#pix-modal::-webkit-scrollbar-corner,
+#pix-modal .pix-codigo::-webkit-scrollbar-corner {
+    background: #120c07;
+}
+
+.card-instruction {
+    color: #d4c4a0;
+    font-size: 1.7rem;
+    line-height: 1.6;
+    margin: 1.2rem 0 0.4rem;
+}
+
+/* Valor personalizado */
+.valor-personalizado {
+    margin-bottom: 2.5rem;
+}
+
+.valor-personalizado label {
+    display: block;
+    color: #F4E2B8;
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+}
+
+.valor-personalizado input {
+    width: 100%;
+    max-width: 220px;
+    padding: 1.2rem;
+    font-size: 2rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.4);
+    border: 0.15rem solid #b48b22;
+    color: #fffaee;
+    border-radius: 0.5rem;
+}
+
+.valores-sugeridos-label {
+    color: #b48b22;
+    font-size: 1.4rem;
+    letter-spacing: 0.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.valores-sugeridos {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.valor-btn {
+    background: transparent;
+    border: 0.15rem solid #b48b22;
+    color: #F4E2B8;
+    padding: 1rem 2.2rem;
+    font-size: 1.7rem;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+.valor-btn:hover,
+.valor-btn.selected {
+    background: #b48b22;
+    color: #1a120b;
+}
+
+.btn-doacao {
+    background: #b48b22;
+    color: #1a120b;
+    padding: 1.4rem 4rem;
+    font-size: 1.8rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.25s;
+}
+
+.btn-doacao:hover {
+    background: #d4a52a;
+    letter-spacing: 0.1rem;
+}
+
+/* ========== RESPONSIVO (celular e tablet) ========== */
+@media (max-width: 768px) {
+    section {
+        padding: 2.8rem 1.6rem;
+    }
+
+    .header section {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .logo img {
+        width: 5.2rem;
+        height: 5.2rem;
+    }
+
+    .menu-btn {
+        display: flex;
+    }
+
+    .navbar {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        order: 4;
+        padding: 0.6rem 0 0.4rem;
+    }
+
+    .navbar.aberto {
+        display: flex;
+    }
+
+    .navbar a {
+        margin: 0;
+        padding: 1.4rem 0.4rem;
+        text-align: center;
+        border-bottom: 0.1rem solid rgba(244, 226, 184, 0.25);
+    }
+
+    .navbar a:hover {
+        font-size: 1.8rem;
+        padding-bottom: 1.4rem;
+    }
+
+    .icons img {
+        width: 36px;
+        height: 36px;
+        margin: 0.4rem;
+    }
+
+    .home-conteiner section {
+        align-items: flex-end;
+        min-height: 100svh;
+        padding-top: 9rem;
+        padding-bottom: 3rem;
+    }
+
+    .home-conteiner .content {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.6rem;
+        background: rgba(15, 10, 5, 0.55);
+    }
+
+    .content h3,
+    .title,
+    .projects .box-container .box h3,
+    .doacao-card h3 {
+        overflow-wrap: break-word;
+        line-height: 1.25;
+    }
+
+    .content h3 {
+        font-size: 2.3rem;
+    }
+
+    .content p {
+        font-size: 1.7rem;
+        line-height: 1.5;
+    }
+
+    .title {
+        font-size: 2.8rem;
+    }
+
+    .about .row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .about .container-image {
+        flex: none;
+        width: 100%;
+    }
+
+    .about .container-image img {
+        width: 100%;
+        height: 24rem;
+        max-height: none;
+        object-fit: cover;
+    }
+
+    .about .row .content {
+        width: 100%;
+        padding: 1.6rem 0.4rem 0.4rem;
+    }
+
+    .about .row .content h3 {
+        font-size: 2.4rem;
+    }
+
+    .about .row .content p {
+        font-size: 1.7rem;
+        padding: 0.8rem 0;
+    }
+
+    .projects .box-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .projects .box-container .box {
+        max-width: 100%;
+    }
+
+    .projects .box-container .box h3 {
+        font-size: 2.1rem;
+    }
+
+    .box img {
+        width: 16rem;
+        height: 16rem;
+    }
+
+    .parcerias .partner {
+        flex-basis: 18rem;
+        margin-right: 1.6rem;
+    }
+
+    .contact .mapa {
+        width: 100%;
+        height: 28rem;
+    }
+
+    .doacoes {
+        padding: 6rem 1.6rem 4rem;
+    }
+
+    .doacoes-subtitle {
+        letter-spacing: 0.12rem;
+    }
+
+    .doacoes-title {
+        font-size: 3.2rem;
+        letter-spacing: 0.1rem;
+    }
+
+    .doacoes-desc {
+        font-size: 1.7rem;
+        margin-bottom: 2.4rem;
+    }
+
+    .doacao-card {
+        width: 100%;
+        padding: 2.4rem 1.4rem;
+    }
+
+    .tabs-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tab-btn,
+    .btn,
+    .btn-doacao {
+        width: 100%;
+        text-align: center;
+    }
+
+    .valor-personalizado input {
+        max-width: 100%;
+    }
+
+    #modal {
+        width: calc(100% - 1.6rem);
+        padding: 4.5rem 1.6rem 2rem;
+    }
+
+    #modal h3 {
+        font-size: 2.2rem;
+        padding-right: 2rem;
+    }
+
+    #modal-texto {
+        font-size: 1.7rem;
+    }
+
+    #pix-modal {
+        width: calc(100% - 1.6rem);
+        padding: 4.2rem 1.6rem 2rem;
+    }
+
+    .footer .share {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .share img {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2.4rem;
+    }
+
+    .content h3 {
+        font-size: 2rem;
+    }
+
+    .doacoes-title {
+        font-size: 2.8rem;
+        letter-spacing: 0.06rem;
+    }
+
+    .tab-btn {
+        font-size: 1.6rem;
+        padding: 1.2rem 1rem;
+    }
+
+    .valor-btn {
+        flex: 1 1 calc(50% - 1.2rem);
+    }
+}
+@media (max-width: 768px) {
+    .btn-contorno {
+        margin-left: 0;
+        margin-right: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .home-conteiner .content h3 {
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-conteiner .content h3 {
+        font-size: 3.4rem;
+    }
+}

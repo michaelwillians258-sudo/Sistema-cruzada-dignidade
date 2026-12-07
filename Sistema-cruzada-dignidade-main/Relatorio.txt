@@ -1,0 +1,19 @@
+Relatório do que mudou
+Pix
+
+O código de demonstração foi trocado por um Pix Copia e Cola válido, com QR Code gerado na própria página.
+A chave usada é o CNPJ 10.526.991/0001-02, da Associação Cruzada pela Dignidade.
+Na aba de valor, o QR sai com o valor escolhido, a partir de R$ 1,00.
+Dá para copiar o código e a chave.
+Popup de doação
+
+O botão Gerar código Pix abre um popup no visual do site, com o valor, o QR Code e o código para copiar.
+Fecha no ×, ao clicar fora ou com Esc.
+Valor inválido não abre o popup.
+Barra de rolagem
+
+O site, o popup do Pix e o modal dos projetos usam a mesma barra: trilho escuro e marcador dourado.
+Fotos
+
+As 12 imagens que estavam soltas na pasta do site foram para imagens.
+Os caminhos no HTML e no CSS foram atualizados.
