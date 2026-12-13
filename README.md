@@ -12,63 +12,85 @@ Portal institucional em página única (*single-page*) desenvolvido como projeto
 
 O sistema apresenta a identidade institucional, os projetos sociais realizados, a rede de parceiros, a localização da entidade e um módulo interativo de apoio financeiro voltado à comunidade.
 
-### Funcionalidades Implementadas (Versão 3.0 / Sprint 03)
-* **Navegação Responsiva:** Cabeçalho fixo com menu hambúrguer (`#menu-btn`) adaptado para dispositivos móveis e tablets (`<= 768px`).
-* **Apresentação Institucional:** Seções *Início* e *Sobre Nós* detalhando a missão e atuação social da entidade.
-* **Catálogo de Ações e Projetos:** Grade responsiva com modais interativos (`<dialog>`) exibindo detalhes das campanhas realizadas.
-* **Carrossel de Parceiros:** Exibição contínua das instituições apoiadoras com suporte à redução de movimento (`prefers-reduced-motion`).
-* **Módulo de Doações via Pix (Modo Simulação):** Interface em abas permitindo copiar um código Pix Copia e Cola de demonstração ou selecionar/inserir valores personalizados para simulação de contribuição.
-* **Localização e Contato:** Mapa incorporado via Google Maps e links diretos para Instagram e WhatsApp.
+## ✨ Funcionalidades
 
-## ⚠️ Limitações Atuais e Bugs Conhecidos (Escopo MVP)
+- **Apresentação institucional:** seções Início e Sobre com informações da Associação e sua atuação.
+- **Projetos sociais:** apresentação das ações em cards com conteúdos complementares em janelas modais.
+- **Parcerias e contato:** áreas para apresentar parceiros, localização e canais de contato.
+- **Doações via Pix:** QR Code para contribuição de valor livre e geração de QR Code e código Pix Copia e Cola com base no valor informado.
+- **Cópia do código Pix:** ação para copiar o código e utilizá-lo no aplicativo bancário.
+- **Navegação adaptável:** menu e conteúdo organizados para diferentes larguras de tela.
 
-Por se tratar de uma aplicação estática (*front-end* puro) hospedada no GitHub Pages, o sistema possui restrições técnicas e ajustes mapeados no quadro Trello da equipe:
+## 💸 Como funciona o Pix
 
-1. **Operação Exclusiva em Modo de Simulação:** Não há servidor *back-end*, banco de dados ou integração com APIs bancárias/PSP. O QR Code e o código *Pix Copia e Cola* são estáticos de demonstração, e o fluxo de valor personalizado exibe apenas uma confirmação simulada.
-2. **Bug – Reconhecimento e Formatação de Números Decimais no Campo Personalizado (`RF04`):**
-   * **Rastreamento:** [Card #31 – Ajuste no campo de valor personalizado: reconhecimento de números decimais](https://trello.com/c/w5WVqTH3/31-rf04-ajuste-no-campo-de-valor-personalizado-reconhecimento-de-n%C3%BAmeros-decimais).
-   * **Comportamento atual:** O campo `<input type="number" step="0.01">` apresenta inconsistências entre teclados móveis/navegadores na entrada de separadores decimais (vírgula `,` vs. ponto `.`), além de não formatar o valor monetário em padrão brasileiro (`R$ 0,00`) nem bloquear entradas inválidas antes da confirmação.
-3. **Sem Persistência de Histórico ou Comprovantes:** As simulações de doação e interações do usuário não são armazenadas após o recarregamento da página.
-4. **Dependência de Serviços Externos:** O mapa de localização (Google Maps), os ícones externos e a geração da imagem de QR Code de demonstração dependem de conexão ativa com a internet e disponibilidade de terceiros.
+O site monta no navegador os dados do Pix e gera o QR Code conforme o valor digitado. A pessoa pode copiar o código ou escanear o QR no aplicativo do banco e revisar os dados antes de concluir a operação. O pagamento acontece no aplicativo bancário; o site não recebe confirmação da transação.
 
+O recurso de valor livre permite que a pessoa informe o valor diretamente no banco. Para valores personalizados, o código é gerado para o valor informado na página.
 
-## 🚀 O Que Pode Melhorar (Próximos Passos)
+## 🛠️ Atualizações do Sprint 4.0
 
-* **Correção do `RF04` (Máscara Monetária e Validação):** Substituir o tratamento simples do input type="number" por uma máscara de moeda em JavaScript Formato BRL que reconheça vírgula e ponto corretamente e valide valores mínimos (>= R$ 1,00).
-* **Geração Dinâmica de Payload Pix (EMV):** Gerar o código *Pix Copia e Cola* e o QR Code dinamicamente no front-end conforme o valor digitado pelo usuário na aba personalizada.
-* **Polimento de Interface e Conteúdo:** Corrigir a duplicação textual no título do segundo card de projeto e vincular o botão *"Saiba Mais"* da seção *Sobre Nós* a um modal institucional dedicado.
+- Corrigido o tratamento do valor decimal no campo de doação.
+- Implementada a geração dinâmica do payload Pix, do QR Code e do código Copia e Cola para o valor informado.
+- Atualizadas partes da interface, incluindo a página inicial, contraste, barra de rolagem e organização das imagens.
+- Adicionado um `index.html` na raiz do repositório para encaminhar o acesso do GitHub Pages ao site, que permanece dentro da pasta `Sistema-cruzada-dignidade-main`.
+- Movido este README para a raiz para que a documentação apareça ao abrir o repositório.
 
----
+## 🌐 Publicação no GitHub Pages
 
-## 📌 Histórico de Versões (Tags)
+O GitHub Pages publica a branch `main` a partir da pasta raiz (`/(root)`). O arquivo `index.html` da raiz encaminha para `Sistema-cruzada-dignidade-main/index.html`, onde está a página principal. As alterações enviadas à branch `main` iniciam uma nova publicação pelo fluxo `pages build and deployment`.
 
-* **`v1.0` (Sprint 01):** Estrutura base em HTML5/CSS3, cabeçalho, seções institucionais e contatos.
-* **`v2.0` (Sprint 02):** Inclusão da grade de projetos com modais, carrossel de parceiros e estrutura visual da seção de doações.
-* **`v3.0` (Sprint 03):** Correção da responsividade mobile (`menu-btn`), atualização da documentação de escopo simulado e mapeamento de melhorias do `RF04`
+- **Página publicada:** https://michaelwillians258-sudo.github.io/Sistema-cruzada-dignidade/
+- **Arquivo de entrada do site:** [`Sistema-cruzada-dignidade-main/index.html`](Sistema-cruzada-dignidade-main/index.html)
+- **Encaminhamento da raiz:** [`index.html`](index.html)
 
-> ⚠️ **Nota de Escopo:** Este projeto é um MVP (*Minimum Viable Product*) estático hospedado no GitHub Pages, sem servidor back-end ou integração bancária. Todas as interações na seção de **Doações** operam exclusivamente em **modo de simulação**.
+## ⚠️ Limitações conhecidas
 
----
+- O site é estático e não possui servidor, banco de dados ou integração com instituição financeira/PSP.
+- O site não processa pagamentos, não confirma doações e não mantém histórico de doadores, transações ou comprovantes.
+- O limite máximo do valor personalizado ainda deve ser definido e validado de forma adequada com a instituição.
+- A validação em dispositivos físicos, navegadores diferentes e o critério de carregamento em até 3 segundos precisam de evidências de teste completas antes de serem declarados como aprovados.
+- Recursos externos, como mapa e ícones, dependem da conexão e da disponibilidade dos respectivos serviços.
 
-## 🛠️ Tecnologias Utilizadas
+## 🔭 Próximos passos
 
-* **HTML5** (estrutura semântica e modal nativo `<dialog>`)
-* **CSS3** (variáveis CSS, Flexbox, CSS Grid, animações e *Media Queries* para responsividade mobile)
-* **JavaScript Vanilla** (controle do menu mobile, alternância de abas, seleção de valores e cópia para área de transferência)
-* **Git & GitHub Pages** (controle de versão por tags `v1.0`, `v2.0`, `v3.0` e hospedagem estática)
-* **Trello** (gestão ágil do backlog, sprints e rastreamento de bugs)
-* **Inteligência Artificial** (utilizadas como apoio durante o desenvolvimento, auxiliando na análise e na correção do código, na implementação de melhorias)
+- Definir com a instituição um limite máximo de doação e mensagens claras para valores inválidos.
+- Testar o QR Code e o Pix Copia e Cola em diferentes aplicativos bancários, sem confundir a leitura do código com a confirmação do pagamento.
+- Completar os testes de responsividade, navegadores e desempenho e registrar os resultados.
+- Manter README, relatório, código e quadro de tarefas sincronizados com as próximas versões.
+- Avaliar integração de pagamento somente se houver necessidade e aprovação institucional.
 
----
-
-## 📁 Estrutura de Arquivos
+## 📁 Estrutura do repositório
 
 ```text
 Sistema-cruzada-dignidade/
-├── index.html      # Estrutura principal da aplicação
-├── style.css       # Estilização e regras responsivas (desktop, tablet e mobile)
-├── script.js       # Lógica de interatividade (menu mobile, modais, abas e simulação Pix)
-└── README.md       # Documentação do repositório
+├── README.md                              # Esta documentação, na raiz do repositório
+├── index.html                             # Encaminha para a página principal
+└── Sistema-cruzada-dignidade-main/
+    ├── imagens/                           # Imagens utilizadas pelo portal
+    ├── index.html                         # Página principal do site
+    ├── qrcode.min.js                      # Biblioteca para geração do QR Code
+    ├── style.css                          # Estilos e regras de layout
+    └── Relatorio.txt                      # Registro complementar do projeto
 ```
+
+## 🧰 Tecnologias e ferramentas
+
+- HTML5
+- CSS3
+- JavaScript
+- Biblioteca QRCode.js
+- GitHub para controle de versão e GitHub Pages para hospedagem estática
+- Trello para organização das tarefas e sprints
+
+## 🗂️ Histórico resumido
+
+- **Sprint 1:** estrutura inicial e conteúdo institucional.
+- **Sprint 2:** projetos, parceiros, modais e área de doações.
+- **Sprint 3:** melhorias de navegação e responsividade.
+- **Sprint 4.0:** correção de valores decimais, geração dinâmica do Pix e ajustes visuais.
+- **Publicação:** correção do caminho de entrada do GitHub Pages e confirmação de que o site está acessível.
+- **Documentação:** README transferido para a raiz do repositório.
+
 ---
-*Projeto acadêmico extensionista — Associação Cruzada pela Dignidade.*
+
+Projeto acadêmico extensionista — Associação Cruzada pela Dignidade.
